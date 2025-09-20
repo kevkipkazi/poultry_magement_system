@@ -28,11 +28,10 @@ class Flock extends Model
     ];
 
     // Relationships
- public function healthRecords(): HasMany
+public function healthRecords()
 {
-    return $this->hasMany(HealthRecord::class)->orderBy('record_date', 'DESC');
+    return $this->hasMany(HealthRecord::class);
 }
-
     public function sales(): HasMany
     {
         return $this->hasMany(Sale::class);

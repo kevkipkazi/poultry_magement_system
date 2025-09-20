@@ -79,16 +79,26 @@ class FlockController extends Controller
      */
 public function show(Flock $flock): Response
 {
-    // Load latest 30 health records, ordered by record_date DESC
     $flock->load(['healthRecords' => function ($query) {
         $query->orderBy('record_date', 'DESC')->limit(30);
     }]);
 
-    // Convert healthRecords to array to ensure Inertia can serialize it
-    $flockArray = $flock->toArray();
-
     return Inertia::render('Flocks/Show', [
-        'flock' => $flockArray,
+        'flock' => [
+            'id' => $flock->id,
+            'name' => $flock->name,
+            'type' => $flock->type,
+            'initial_count' => $flock->initial_count,
+            'current_count' => $flock->current_count,
+            'age_days' => $flock->age_days,
+            'status' => $flock->status,
+            'notes' => $flock->notes,
+            'created_at' => $flock->created_at,
+            'updated_at' => $flock->updated_at,
+
+            // 👇 force it into a plain array
+            'healthRecords' => $flock->healthRecords->values()->toArray(),
+        ],
         'healthStats' => $this->calculateHealthStats($flock)
     ]);
 }
@@ -125,8 +135,7 @@ public function show(Flock $flock): Response
 
     $flock->update($validated);
 
-    return redirect()->route('flocks.show', $flock)
-        ->with('success', 'Flock updated successfully.');
+   return redirect()->route('flocks.health-records.index', $flock->id);
 }
 
     /**

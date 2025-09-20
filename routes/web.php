@@ -36,6 +36,7 @@ Route::prefix('flocks/{flock}')->group(function () {
     Route::post('health-records', [HealthRecordController::class, 'store'])->name('health-records.store');
 });
 Route::prefix('health-records')->group(function () {
+    Route::post('{flock}', [HealthRecordController::class, 'store'])->name('health-records.store');
     Route::put('{healthRecord}', [HealthRecordController::class, 'update'])->name('health-records.update');
     Route::delete('{healthRecord}', [HealthRecordController::class, 'destroy'])->name('health-records.destroy');
 });

@@ -97,24 +97,26 @@
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="record in flock.healthRecords || []"
-                :key="record.id"
-                class="hover:bg-gray-50 transition"
-              >
-                <td class="px-6 py-3 text-gray-700 font-medium">{{ formatDate(record.record_date) }}</td>
-                <td class="px-6 py-3">{{ record.mortality_count }}</td>
-                <td class="px-6 py-3">{{ record.feed_consumption }}</td>
-                <td class="px-6 py-3">{{ record.average_weight }} g</td>
-                <td class="px-6 py-3 text-gray-500">{{ record.notes || '—' }}</td>
-                <td class="px-6 py-3 space-x-1">
-                  <button @click="openModal(record)" class="px-2 py-1 bg-yellow-400 text-white rounded text-xs">Edit</button>
-                  <button @click="deleteRecord(record.id)" class="px-2 py-1 bg-red-500 text-white rounded text-xs">Delete</button>
-                </td>
-              </tr>
-              <tr v-if="!flock?.healthRecords || flock.healthRecords.length === 0">
-                <td colspan="6" class="px-6 py-4 text-center text-gray-500">No health records found.</td>
-              </tr>
+<tr
+  v-for="record in Object.values(flock?.healthRecords ?? {})"
+  :key="record.id"
+  class="hover:bg-gray-50 transition"
+>
+  <td class="px-6 py-3 text-gray-700 font-medium">{{ formatDate(record.record_date) }}</td>
+  <td class="px-6 py-3">{{ record.mortality_count }}</td>
+  <td class="px-6 py-3">{{ record.feed_consumption }}</td>
+  <td class="px-6 py-3">{{ record.average_weight }} g</td>
+  <td class="px-6 py-3 text-gray-500">{{ record.notes || '—' }}</td>
+  <td class="px-6 py-3 space-x-1">
+    <button @click="openModal(record)" class="px-2 py-1 bg-yellow-400 text-white rounded text-xs">Edit</button>
+    <button @click="deleteRecord(record.id)" class="px-2 py-1 bg-red-500 text-white rounded text-xs">Delete</button>
+  </td>
+</tr>
+
+<tr v-if="Object.values(flock?.healthRecords ?? {}).length === 0">
+  <td colspan="6" class="px-6 py-4 text-center text-gray-500">No health records found.</td>
+</tr>
+
             </tbody>
           </table>
         </div>
